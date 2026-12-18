@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+.env
+.env.*
+!.env.example
+bot/state.json
+bot/state.json.*
+bot/logs/
+bot/config.json
+*.keypair.json
+keypair.json
+*.log

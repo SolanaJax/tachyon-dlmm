@@ -1,0 +1,1 @@
+export const MICRO_LAMPORTS_PER_CU = 100_000

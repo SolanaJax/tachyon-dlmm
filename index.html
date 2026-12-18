@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tachyon DLMM</title>
+    <link rel="icon" href="/icon.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/src/start.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Tachyon DLMM</h1>
+      <p>Screen SOL pools and manage Meteora liquidity on Solana mainnet.</p>
+    </header>
+
+    <main>
+      <section>
+        <div class="row heading">
+          <h2>Wallet</h2>
+          <div id="wallets" class="row"></div>
+        </div>
+        <p id="wallet-status" class="status" role="status"></p>
+      </section>
+
+      <nav class="tabs" aria-label="Tools">
+        <button data-tab="pools">Pools</button>
+        <button data-tab="positions">Positions</button>
+        <button data-tab="open">Open</button>
+        <button data-tab="tools">Wallet tools</button>
+      </nav>
+      <p id="status" class="status" role="status"></p>
+
+      <section id="tab-pools" class="tab">
+        <h2>Find SOL pools</h2>
+        <form id="filters">
+          <div class="fields" id="fields"></div>
+          <div class="row">
+            <button id="screen">Screen pools</button>
+            <button type="button" id="reset">Use defaults</button>
+          </div>
+        </form>
+        <p class="hint">
+          Active TVL counts the current bin. The 5m view uses the last full interval.
+        </p>
+        <div id="pools" class="table-wrap"></div>
+      </section>
+
+      <section id="tab-positions" class="tab" hidden>
+        <div class="row heading">
+          <h2>Positions</h2>
+          <button id="refresh">Refresh positions</button>
+        </div>
+        <p class="hint">Values in SOL. Range times start at the first check outside the range.</p>
+        <div id="positions"></div>
+      </section>
+
+      <section id="tab-open" class="tab" hidden>
+        <h2>Deposit SOL</h2>
+        <form id="plan" class="fields">
+          <label class="wide">Pool address<input id="address" required spellcheck="false"></label>
+          <label>Amount in SOL<input id="amount" required inputmode="decimal" value="1"></label>
+          <label>Strategy
+            <select id="strategy">
+              <option value="spot">Spot</option>
+              <option value="curve">Curve</option>
+              <option value="bid-ask">Bid-ask</option>
+            </select>
+          </label>
+          <label>Bins below active
+            <input id="bins" type="number" min="1" max="69" value="69" required>
+          </label>
+          <button id="preview">Preview range</button>
+        </form>
+        <div id="range"></div>
+      </section>
+
+      <section id="tab-tools" class="tab" hidden>
+        <h2>Recover account rent</h2>
+        <p class="hint">Skips mints used by open positions. Burning tokens cannot be undone.</p>
+        <form id="scan" class="fields">
+          <label class="check"><input type="checkbox" id="burn">Burn dust first</label>
+          <label>Dust below USD
+            <input id="dust" type="number" value="0.05" min="0" step="any" required>
+          </label>
+          <button>Check accounts</button>
+        </form>
+        <div id="accounts"></div>
+      </section>
+
+      <details id="settings">
+        <summary>Settings</summary>
+        <p class="hint">
+          Your key is saved in this browser only. Get a free RPC API
+          key at helius.dev.
+        </p>
+        <form id="helius-form" class="row">
+          <input
+            id="helius-key" type="password"
+            aria-label="Helius API key"
+            placeholder="Helius API key"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button>Save</button>
+          <button id="helius-reset" type="button">Reset</button>
+        </form>
+        <p id="helius-current" class="status" role="status"></p>
+      </details>
+    </main>
+
+    <footer>
+      <p>
+        Made by <a href="https://x.com/SolanaJax">Solana Jax</a>.
+        <a href="https://github.com/SolanaJax/tachyon-dlmm">Source code</a>.
+      </p>
+    </footer>
+  </body>
+</html>
